@@ -65,7 +65,8 @@ struct NoteStore {
 // The tests run in parallel, each in its own folder, so startsEmpty passes
 // even while the others are writing files.
 
-// A struct has no deinit, so cleanup needs a class or an actor.
+// A copyable struct has no deinit, so cleanup needs a class or an actor.
+// (Swift Testing also has test-scoping traits for shared setup and cleanup.)
 // struct Fixture { deinit {} } // ERROR: deinitializer cannot be declared in struct 'Fixture' that conforms to 'Copyable'
 
 // TRY IT: print the folder path in init and in deinit, and run the tests. Is

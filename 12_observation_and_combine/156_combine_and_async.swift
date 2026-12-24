@@ -38,6 +38,8 @@ func loadName() async -> String {
     return "Ada"
 }
 
+// A Future starts its work as soon as it is made, even with no subscriber.
+// Wrap it in Deferred { } to start only when someone subscribes.
 let future = Future<String, Never> { promise in
     Task {
         promise(.success(await loadName()))

@@ -27,8 +27,10 @@ let ticks = AsyncStream<Int> { continuation in
 for await tick in ticks {
     print("tick \(tick)")
 }
-// tick 1, tick 2, then "terminated: finished", then tick 3. finish() runs
-// onTermination at once, but values already waiting are still delivered.
+// The ticks print in order, but "terminated: finished" can show up before
+// tick 3: finish() runs onTermination straight away, on the producer's side,
+// while the loop is still reading values already waiting in the buffer. Two
+// tasks print at once, so the exact order may vary between runs.
 
 // makeStream gives you the stream and its continuation separately, which
 // suits code where something else holds on to the continuation.

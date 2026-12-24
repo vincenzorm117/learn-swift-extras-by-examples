@@ -41,13 +41,17 @@ print(sleeper.terminationReason == .uncaughtSignal) // true
 print(sleeper.terminationStatus, sleeper.terminationStatus == SIGTERM) // 15 true
 
 // A handler can be told when a program ends, instead of waiting for it.
+// It runs on another thread, and waitUntilExit() does not wait for the
+// handler, so wait for the handler itself before this program exits.
 let done = Process()
+let handled = DispatchSemaphore(value: 0)
 done.executableURL = URL(filePath: "/usr/bin/true")
 done.terminationHandler = { process in
     print("finished with", process.terminationStatus) // finished with 0
+    handled.signal()
 }
 try done.run()
-done.waitUntilExit()
+handled.wait()
 
 // This program's own status. A shell can test it: ./run 53 && echo worked
 let problems = 0

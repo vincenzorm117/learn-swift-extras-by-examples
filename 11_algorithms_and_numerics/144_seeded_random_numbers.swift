@@ -3,7 +3,10 @@
 // The system's random numbers differ on every run, which is right for games
 // and keys, but makes tests and simulations hard to repeat. Every random
 // method also takes `using:` a generator of your own. Write one that starts
-// from a seed, and the same seed gives the same numbers every time. This one
+// from a seed, and the same seed gives the same numbers every time. (That is
+// promised for next(). What random(in:), shuffled() and randomElement() make
+// of those numbers is up to the library, and could change in a future Swift
+// release.) This one
 // is SplitMix64: a few lines, fast, and good enough for simulations, though
 // not for anything secret.
 //

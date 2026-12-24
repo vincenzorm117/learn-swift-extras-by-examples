@@ -1,8 +1,11 @@
 // 096: Timeouts and retries
 //
 // A request that hangs is worse than one that fails, so give it a timeout:
-// `timeoutInterval` on the request, in seconds. When it runs out you get
-// URLError.timedOut. Some failures are worth another try, such as a timeout
+// `timeoutInterval` on the request, in seconds. It is an idle timeout: it
+// trips when no data arrives for that long, so a slow but steady download
+// never hits it. For a deadline on the whole request, use the session's
+// timeoutIntervalForResource, or withTimeout from lesson 060. When a timeout
+// runs out you get URLError.timedOut. Some failures are worth another try, such as a timeout
 // or a 503 (busy). Retry a few times, waiting longer after each failure, and
 // never retry a request that would do harm if it ran twice.
 //

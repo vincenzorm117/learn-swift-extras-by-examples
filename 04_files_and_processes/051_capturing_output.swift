@@ -45,7 +45,7 @@ print(failed.output.contains("No such file or directory")) // true
 
 // To keep the two streams apart, give each its own Pipe. With small output
 // reading one and then the other is fine; with large output on both, read
-// them at the same time (section 5 shows how).
+// them at the same time, for example with `async let` (lesson 056).
 let separate = Process()
 separate.executableURL = URL(filePath: "/bin/ls")
 separate.arguments = [folder.path(percentEncoded: false), "/no/such/place"]

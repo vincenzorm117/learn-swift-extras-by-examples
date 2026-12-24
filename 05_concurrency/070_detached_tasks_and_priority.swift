@@ -48,8 +48,8 @@ let named = Task(name: "thumbnailer") { Task.name ?? "unnamed" }
 print(await named.value) // thumbnailer
 
 // Prefer Task { } or child tasks. Reach for Task.detached only when you must
-// not inherit the actor or the task-locals, such as for a long computation
-// started from the main actor.
+// not inherit the task-locals or the priority. To run a function off the
+// main actor, marking it @concurrent (lesson 072) is usually the better tool.
 
 // TRY IT: start a detached task with priority .high and print its
 // Task.basePriority.

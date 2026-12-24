@@ -42,5 +42,6 @@ print(preferences.storage.count)   // 1
 // The expansion uses `storage`, so the type must have one.
 // struct C { @Setting var size: String? } // ERROR: cannot find 'storage' in scope
 
-// TRY IT: add a `willSet` accessor to the macro's output that prints the
-// key and new value.
+// TRY IT: make the generated `set` accessor print the key and `newValue`
+// before it stores them. (A `willSet` would not work here: Swift does not
+// allow willSet next to a getter and setter.)

@@ -1,10 +1,12 @@
 // 063: Sendable: what may cross between tasks
 //
 // A value passed from one task or actor to another must be safe to share:
-// it must be Sendable. Value types made of Sendable parts are Sendable by
-// themselves. A class is Sendable only if it is final and has nothing but
-// `let` constants of Sendable types, or guards itself, as an actor does. The
-// compiler checks every crossing.
+// it must be Sendable. A struct or enum made of Sendable parts is Sendable
+// by itself, as long as it is not public (a public type must say so). A
+// class is Sendable if it is final with only Sendable `let` constants, or if
+// it is isolated to a global actor such as @MainActor. Actors are always
+// Sendable, because they guard their own state. The compiler checks every
+// crossing.
 //
 // Run: ./run 63
 

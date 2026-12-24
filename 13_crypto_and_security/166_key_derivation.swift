@@ -20,7 +20,9 @@ func bytes(of key: SymmetricKey) -> String {
     key.withUnsafeBytes { Data($0) }.hex
 }
 
-let master = SymmetricKey(data: Data("a strong shared secret, 32 bytes".utf8))
+// A readable stand-in so the output repeats. A real master secret is 32
+// random bytes, as made in lesson 164, never a phrase.
+let master = SymmetricKey(data: Data("stand-in for 32 random bytes....".utf8))
 let salt = Data("app salt".utf8)
 
 let encryptionKey = HKDF<SHA256>.deriveKey(

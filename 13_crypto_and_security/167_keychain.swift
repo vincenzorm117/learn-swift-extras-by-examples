@@ -39,6 +39,7 @@ func readPassword() throws(KeychainError) -> String {
     query[kSecMatchLimit as String] = kSecMatchLimitOne
     var result: CFTypeRef?
     try check(SecItemCopyMatching(query as CFDictionary, &result))
+    // With kSecReturnData, a match always comes back as Data.
     return String(decoding: result as! Data, as: UTF8.self)
 }
 

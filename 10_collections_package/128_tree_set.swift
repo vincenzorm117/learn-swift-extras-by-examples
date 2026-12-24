@@ -36,8 +36,11 @@ for step in 1...5 {
 print(versions.map(\.count)) // [10000, 10001, 10002, 10003, 10004, 10005]
 print(versions[0].contains(-1), versions[5].contains(-1)) // false true
 
-// Comparing is also fast when two sets share their nodes.
-print(versions[3] == versions[3]) // true
+// Comparing is also fast when two sets share their nodes: shared parts are
+// skipped without looking at their elements.
+var same = versions[3]
+same.insert(-3) // already there, so nothing changes
+print(versions[3] == same, versions[3] == versions[4]) // true false
 
 // Going back to a plain Set is just a conversion.
 let plain = Set(tags)

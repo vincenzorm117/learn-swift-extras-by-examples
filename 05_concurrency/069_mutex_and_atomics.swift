@@ -44,8 +44,8 @@ let (won, _) = flag.compareExchange(expected: false, desired: true, ordering: .r
 let (wonAgain, _) = flag.compareExchange(expected: false, desired: true, ordering: .relaxed)
 print(won, wonAgain) // true false: only the first one switched it
 
-// Keep the closure in withLock short, and never await inside it: other
-// threads are waiting.
+// Keep the closure in withLock short, with no slow or blocking work (it is
+// synchronous, so it cannot await anyway): other threads are waiting.
 
 // An Atomic cannot be a var: it must stay in one place in memory.
 // var loose = Atomic<Int>(0) // ERROR: variable of type 'Atomic<Int>' must be declared with a 'let'

@@ -24,6 +24,7 @@ print(box.ciphertext.hex) // 1b84ecc3b0de982ebfbbb34f, as long as the message
 print(box.tag.hex)        // 048852f7b52a5ab4928933d47efbf42d, 16 bytes
 
 // `combined` is nonce + ciphertext + tag in one Data: the thing to store or send.
+// combined is nil only with a nonce that is not 12 bytes; seal() uses 12.
 let packed = box.combined!
 print(packed.count) // 40: 12 + 12 + 16
 
