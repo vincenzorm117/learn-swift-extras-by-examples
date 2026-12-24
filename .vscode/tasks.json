@@ -1,0 +1,27 @@
+{
+    // Build tasks used by launch.json before it starts the debugger.
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build current file",
+            "type": "shell",
+            "command": "swift build --product ${fileBasenameNoExtension}",
+            "group": "build",
+            "problemMatcher": "$swiftc"
+        },
+        {
+            "label": "build current folder",
+            "type": "shell",
+            "command": "swift build --product ${fileDirnameBasename}",
+            "group": "build",
+            "problemMatcher": "$swiftc"
+        },
+        {
+            "label": "build current quiz",
+            "type": "shell",
+            "command": "swift build --product quiz_${fileDirnameBasename}",
+            "group": "build",
+            "problemMatcher": "$swiftc"
+        }
+    ]
+}

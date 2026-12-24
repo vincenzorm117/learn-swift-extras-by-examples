@@ -1,0 +1,49 @@
+{
+    // Run or debug the lesson or quiz that is open in the editor: open a file,
+    // pick a configuration in the Run and Debug view, and press F5.
+    // Needs the CodeLLDB extension (vadimcn.vscode-lldb). Each configuration
+    // builds the program with `swift build` first. Works the same in VS Code
+    // and Cursor.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Lesson: current file",
+            "type": "lldb",
+            "request": "launch",
+            "preLaunchTask": "build current file",
+            "program": "${workspaceFolder}/.build/debug/${fileBasenameNoExtension}",
+            "args": [],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            // For lessons that are a folder (177-183): open the main.swift
+            // directly inside the folder.
+            "name": "Lesson: current folder",
+            "type": "lldb",
+            "request": "launch",
+            "preLaunchTask": "build current folder",
+            "program": "${workspaceFolder}/.build/debug/${fileDirnameBasename}",
+            "args": [],
+            "cwd": "${workspaceFolder}"
+        },
+        {
+            // Open a quiz.swift. Runs one challenge, in the same process, so
+            // that breakpoints in your answer are hit.
+            "name": "Quiz: one challenge in current file",
+            "type": "lldb",
+            "request": "launch",
+            "preLaunchTask": "build current quiz",
+            "program": "${workspaceFolder}/.build/debug/quiz_${fileDirnameBasename}",
+            "args": ["--only", "${input:challenge}"],
+            "cwd": "${workspaceFolder}"
+        }
+    ],
+    "inputs": [
+        {
+            "id": "challenge",
+            "type": "promptString",
+            "description": "The number of the challenge to run",
+            "default": "1"
+        }
+    ]
+}

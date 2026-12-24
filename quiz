@@ -1,0 +1,26 @@
+#!/bin/sh
+# Check your answers to a quiz: ./quiz 5
+# Check a single challenge, showing everything it prints: ./quiz 5 3
+cd "$(dirname "$0")" || exit 1
+
+usage() {
+    echo "usage: ./quiz <quiz number> [challenge number]" >&2
+    exit 2
+}
+
+case "$1" in
+    ''|*[!0-9]*) usage ;;
+esac
+case "$2" in
+    *[!0-9]*) usage ;;
+esac
+
+# Strip leading zeros so that 5 and 05 both work.
+number=$(printf '%s' "$1" | sed 's/^0*//')
+prefix=$(printf '%02d' "${number:-0}")
+shift
+
+for path in "$prefix"_*/quiz.swift; do
+    [ -e "$path" ] || { echo "no quiz $prefix" >&2; exit 2; }
+    exec swift run --quiet "quiz_$(dirname "$path")" "$@"
+done

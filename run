@@ -1,0 +1,29 @@
+#!/bin/sh
+# Run a lesson by number: ./run 47
+# Anything after the number is passed to the program: ./run 3 hello
+# Lessons that are tests (section 8) run with `swift test` instead.
+cd "$(dirname "$0")" || exit 1
+
+case "$1" in
+    ''|*[!0-9]*) echo "usage: ./run <lesson number> [arguments]" >&2; exit 2 ;;
+esac
+
+# Strip leading zeros so that 47 and 047 both work.
+number=$(printf '%s' "$1" | sed 's/^0*//')
+shift
+prefix=$(printf '%03d' "${number:-0}")
+
+for path in [0-9][0-9]_*/"$prefix"_*; do
+    [ -e "$path" ] || { echo "no lesson $prefix" >&2; exit 2; }
+    name=$(basename "$path" .swift)
+    case "$path" in 08_testing/*)
+        # A module name cannot start with a digit, so SwiftPM turns the
+        # first character into "_": 099_first_test becomes _99_first_test.
+        # The filter matches the start of each test's id, "module.test".
+        # Without --quiet, the report lists each test and, for a failure,
+        # the value of each part of the expression.
+        module="_${name#?}"
+        exec swift test --filter "^$module\." "$@" ;;
+    esac
+    exec swift run --quiet "$name" "$@"
+done
